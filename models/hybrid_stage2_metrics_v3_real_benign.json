@@ -1,0 +1,40 @@
+{
+  "model_version": "v3_real_benign",
+  "note": "Trained with REAL benign samples from CICDDOS2019 (not synthetic)",
+  "training_time_seconds": 52.861193895339966,
+  "train_samples": 450000,
+  "test_samples": 700000,
+  "smote_samples": 895136,
+  "features": 82,
+  "training": {
+    "accuracy": 0.9999355555555556,
+    "precision": 1.0,
+    "recall": 0.9999352053766132,
+    "f1_score": 0.9999676016386868
+  },
+  "test": {
+    "accuracy": 0.9533514285714285,
+    "precision": 0.9997033619982505,
+    "recall": 0.9531630591630592,
+    "f1_score": 0.9758786412141788,
+    "false_positive_rate": 0.028,
+    "false_negative_rate": 0.04683694083694084,
+    "true_negatives": 6804,
+    "false_positives": 196,
+    "false_negatives": 32458,
+    "true_positives": 660542
+  },
+  "class_distribution": {
+    "train_benign": 2432,
+    "train_attack": 447568,
+    "test_benign": 7000,
+    "test_attack": 693000
+  },
+  "comparison_with_v2_synthetic": {
+    "v2_accuracy": 1.0,
+    "v2_benign_type": "synthetic (uniform 0-0.1)",
+    "v3_accuracy": 0.9533514285714285,
+    "v3_benign_type": "REAL network patterns",
+    "note": "v3 is more realistic due to real benign samples"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "dataset": "CICDDOS2019",
+  "best_model": "XGBoost",
+  "accuracy": 0.21545555555555557,
+  "models": {
+    "random_forest": {
+      "accuracy": 0.15794444444444444,
+      "precision": 0.3563158080699557,
+      "recall": 0.15794444444444444,
+      "f1": 0.2075409023767605,
+      "auc": 0.0
+    },
+    "xgboost": {
+      "accuracy": 0.21545555555555557,
+      "precision": 0.3401011497496203,
+      "recall": 0.21545555555555557,
+      "f1": 0.256877191616408,
+      "auc": 0.0
+    }
+  },
+  "dataset_info": {
+    "training_samples": 550000,
+    "test_samples": 180000,
+    "features": 82,
+    "attack_classes": 11,
+    "class_labels": [
+      "DNS",
+      "LDAP",
+      "MSSQL",
+      "NTP",
+      "NetBIOS",
+      "SNMP",
+      "SSDP",
+      "Syn",
+      "TFTP",
+      "UDP",
+      "UDPLag"
+    ]
+  },
+  "training_time": {
+    "random_forest": 16.722013235092163,
+    "xgboost": 43.910879373550415
+  }
+}

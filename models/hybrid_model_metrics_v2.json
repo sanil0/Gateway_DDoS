@@ -1,0 +1,74 @@
+{
+  "model_type": "HYBRID_TWO_STAGE_BINARY_v2",
+  "compilation": {
+    "description": "HYBRID MODEL COMPILATION - Two independent binary classifiers",
+    "stage1": {
+      "algorithms_trained": [
+        "Random Forest",
+        "XGBoost"
+      ],
+      "selected": "Random Forest",
+      "reason": "Random Forest achieved 99.45% accuracy"
+    },
+    "stage2": {
+      "algorithms_trained": [
+        "Random Forest (SMOTE)",
+        "XGBoost (SMOTE)"
+      ],
+      "selected": "Random Forest",
+      "reason": "Random Forest achieved 100.00% accuracy with SMOTE balancing",
+      "smote_enabled": true,
+      "balancing_applied": "SMOTE (Synthetic Minority Over-sampling)",
+      "class_balance_ratio": "1:1 (perfect balance after SMOTE)"
+    }
+  },
+  "stage1": {
+    "name": "Binary DDoS Detector (KDD21+)",
+    "dataset": "KDD21+ (27 features)",
+    "model_type": "Random Forest",
+    "accuracy": 0.9945437608126692,
+    "precision": 0.9945437608126692,
+    "recall": 1.0,
+    "f1": 0.9972644174098704,
+    "train_samples": 125972,
+    "test_samples": 22543,
+    "features": 27,
+    "description": "Detects DDoS attacks (1) vs normal traffic (0)",
+    "class_labels": {
+      "0": "Normal",
+      "1": "DDoS Attack"
+    }
+  },
+  "stage2": {
+    "name": "Binary DDoS Detector (CICDDOS2019 + KDD Benign)",
+    "dataset": "CICDDOS2019 attacks + KDD benign (82 features)",
+    "model_type": "Random Forest",
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "train_samples_benign_synthetic": 110000,
+    "train_samples_attacks": 440000,
+    "train_samples_total": 550000,
+    "train_samples_after_smote": 880000,
+    "test_samples_benign_synthetic": 43750,
+    "test_samples_attacks": 175000,
+    "test_samples_total": 218750,
+    "features": 82,
+    "smote_applied": true,
+    "class_imbalance_before_smote": "4.00:1",
+    "class_balance_after_smote": "1:1 (perfectly balanced)",
+    "description": "Binary DDoS detection on CICDDOS2019 with SMOTE balancing for cross-dataset validation",
+    "class_labels": {
+      "0": "Normal",
+      "1": "DDoS Attack"
+    }
+  },
+  "inference_pipeline": {
+    "stage1": "Extract KDD features (27) \u2192 Scale \u2192 Predict (0=normal, 1=DDoS)",
+    "stage2": "Extract CICDDOS features (82) \u2192 Scale \u2192 Predict (0=normal, 1=DDoS)",
+    "ensemble_voting": "Both models must agree on DDoS classification for high confidence",
+    "latency_target": "<50ms per request",
+    "throughput_target": "1000+ req/s"
+  }
+}

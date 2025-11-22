@@ -1,0 +1,55 @@
+{
+  "test_timestamp": "2025-11-16T16:02:49.548924",
+  "stage1_kdd": {
+    "test_samples": 22543,
+    "normal_samples": 123,
+    "attack_samples": 22420,
+    "accuracy": 0.9945437608126692,
+    "precision": 0.9945437608126692,
+    "recall": 1.0,
+    "f1_score": 0.9972644174098704,
+    "roc_auc": 0.3589487101383056,
+    "inference_latency_ms": 0.0095740453123343,
+    "confusion_matrix": {
+      "true_negatives": 0,
+      "false_positives": 123,
+      "false_negatives": 0,
+      "true_positives": 22420
+    }
+  },
+  "stage2_cicddos": {
+    "test_samples": 218750,
+    "normal_samples": 43750,
+    "attack_samples": 175000,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "roc_auc": 1.0,
+    "inference_latency_ms": 0.002451322283063616,
+    "confusion_matrix": {
+      "true_negatives": 43750,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "true_positives": 175000
+    }
+  },
+  "ensemble": {
+    "test_samples": 22543,
+    "accuracy": 0.9945437608126692,
+    "precision": 0.9945437608126692,
+    "recall": 1.0,
+    "f1_score": 0.9972644174098704,
+    "inference_latency_ms": 0.012025367595397917
+  },
+  "production_metrics": {
+    "total_model_size_mb": 3.0,
+    "stage1_inference_ms": 0.0095740453123343,
+    "stage2_inference_ms": 0.002451322283063616,
+    "combined_inference_ms": 0.012025367595397917,
+    "sla_target_ms": 50.0,
+    "sla_met": true,
+    "throughput_per_sec": 83157,
+    "throughput_target": 1000
+  }
+}

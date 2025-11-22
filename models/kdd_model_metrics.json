@@ -1,0 +1,35 @@
+{
+  "dataset": "KDD21+",
+  "classification": "binary",
+  "best_model": "Random Forest",
+  "accuracy": 0.9945437608126692,
+  "models": {
+    "random_forest": {
+      "accuracy": 0.9945437608126692,
+      "precision": 0.9945437608126692,
+      "recall": 1.0,
+      "f1": 0.9972644174098704,
+      "auc": 0.5927617980461695
+    },
+    "xgboost": {
+      "accuracy": 0.9945437608126692,
+      "precision": 0.9945437608126692,
+      "recall": 1.0,
+      "f1": 0.9972644174098704,
+      "auc": 0.5225869033891052
+    }
+  },
+  "dataset_info": {
+    "training_samples": 125972,
+    "test_samples": 22543,
+    "features": 27,
+    "training_normal": 66,
+    "training_attacks": 125906,
+    "test_normal": 123,
+    "test_attacks": 22420
+  },
+  "training_time": {
+    "random_forest": 1.0668895244598389,
+    "xgboost": 2.512590169906616
+  }
+}

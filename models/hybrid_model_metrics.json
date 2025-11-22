@@ -1,0 +1,41 @@
+{
+  "model_type": "HYBRID_TWO_STAGE",
+  "stage1": {
+    "name": "Binary DDoS Detector (KDD21+)",
+    "best_model": "Random Forest",
+    "accuracy": 0.9945437608126692,
+    "precision": 0.9945437608126692,
+    "recall": 1.0,
+    "f1": 0.9972644174098704,
+    "train_samples": 125972,
+    "test_samples": 22543,
+    "features": 27,
+    "description": "Detects DDoS attacks (1) vs normal traffic (0)"
+  },
+  "stage2": {
+    "name": "Attack Type Classifier (CICDDOS2019)",
+    "best_model": "XGBoost",
+    "accuracy": 0.28702,
+    "precision": 0.3565892476559122,
+    "recall": 0.28702,
+    "f1": 0.3048091576857591,
+    "train_samples": 240000,
+    "test_samples": 150000,
+    "features": 82,
+    "attack_types": [
+      "LDAP",
+      "MSSQL",
+      "NetBIOS",
+      "Syn",
+      "UDP",
+      "UDPLag"
+    ],
+    "description": "Classifies specific DDoS attack types for targeted mitigation"
+  },
+  "inference_pipeline": {
+    "stage1": "Extract KDD features \u2192 Scale \u2192 Predict (0=normal, 1=DDoS)",
+    "stage2": "If Stage1=1 (DDoS detected), extract CICDDOS features \u2192 Scale \u2192 Predict attack type",
+    "latency_target": "<50ms per request",
+    "throughput_target": "1000+ req/s"
+  }
+}
